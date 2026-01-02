@@ -1,0 +1,141 @@
+/* .btn:link,.btn:visited are put together so that the state of the button remain the same as before once visited (clicked) */
+.btn:link,
+.btn:visited {
+  font-family: "Lato", sans-serif;
+  font-weight: 400;
+  font-size: 1.2rem;
+  line-height: 1.7;
+  text-transform: uppercase;
+  text-decoration: none;
+  /* padding: 0.7dvw 1.6dvw; */
+  padding: 0.4dvw 3dvw;
+  display: inline-block;
+  border-radius: 100px; /* used to round the left and right extremities of the button*/
+  transition: all 0.2s; /* we define the animation parameters on the link & visited stated of the button*/
+  position: relative;
+}
+
+.btn:hover {
+  transform: translateY(-0.3rem);
+  box-shadow: 0 1rem 2rem $btn-color-shadow; /* Ombre X Y blur color&transparency button hovered*/
+}
+
+.btn:hover::after {
+  transform: scaleX(1.4) scaleY(1.6);
+  opacity: 0;
+}
+
+.btn:active {
+  transform: translateY(-0.1rem);
+  box-shadow: 0 0.5rem 1rem $btn-color-shadow; /* Ombre = X Y blur color&transparency button pressed*/
+}
+
+/* the after element is treated like a child element of the btn element*/
+.btn::after {
+  content: "";
+  display: inline-block;
+  height: 100%;
+  width: 100%;
+  border-radius: 10rem;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1; /* defines the position of elements when they are one on another */
+  transition: all 0.4s;
+}
+
+// BUTTTON WHITE
+.btn--white {
+  background-color: $btn-white-color-background;
+  color: $btn-white-color;
+  // margin-right: 5dvw;
+  animation: moveInBottom 0.45s ease-out 0.75s;
+  animation-fill-mode: backwards; /* Makes the button invisible prior the animation starts*/
+
+  &:visited {
+    color: $btn-white-color-visited;
+  }
+}
+
+.btn--white:active {
+  background-color: $btn-white-color-background-active;
+  color: $btn-white-color-active;
+}
+
+/* animation dd'effet d'onde de choc ou d'amplification du bouton jusqu'à sa disparition */
+.btn--white::after {
+  background-color: $btn-white-color-background-after;
+}
+
+// BUTTTON Transparent
+.btn--transparent {
+  background-color: $btn-transparent-color-background;
+  color: $btn-transparent-color;
+  border: 0.15rem solid $btn-transparent-color-border; /* White border defintion of the transparent button */
+  animation: moveInBottom 0.65s ease-out 0.75s;
+  animation-fill-mode: backwards; /* Makes the button invisible prior the animation starts*/
+
+  &:visited {
+    color: $btn-transparent-color-visited;
+  }
+}
+
+.btn--transparent:active {
+  background-color: $btn-transparent-color-background-active;
+  color: $btn-transparent-color-active;
+  border: 0.15rem solid $btn-transparent-color-border-active; /* White border defintion of the transparent button */
+}
+
+// BUTTTON BLACK
+.btn--black {
+  background-color: $btn-black-color-background;
+  color: $btn-black-color;
+  // margin-right: 5dvw;
+  animation: moveInBottom 0.45s ease-out 0.75s;
+  animation-fill-mode: backwards; /* Makes the button invisible prior the animation starts*/
+
+  &:visited {
+    color: $btn-white-color-visited;
+  }
+}
+
+.btn--black:active {
+  background-color: $btn-black-color-background-active;
+  color: $btn-black-color-active;
+}
+
+/* animation dd'effet d'onde de choc ou d'amplification du bouton jusqu'à sa disparition */
+.btn--black::after {
+  background-color: $btn-black-color-background-after;
+}
+
+// BUTTTON Transparent2
+.btn--transparent2 {
+  background-color: $btn-transparent2-color-background;
+  color: $btn-transparent2-color;
+  border: 0.15rem solid $btn-transparent2-color-border; /* White border defintion of the transparent button */
+  animation: moveInBottom 0.65s ease-out 0.75s;
+  animation-fill-mode: backwards; /* Makes the button invisible prior the animation starts*/
+
+  &:visited {
+    color: $btn-transparent2-color-visited;
+  }
+}
+
+.btn--transparent2:active {
+  background-color: $btn-transparent-color-background-active;
+  color: $btn-transparent-color-active;
+  border: 0.15rem solid $btn-transparent-color-border-active; /* White border defintion of the transparent button */
+}
+
+.btn--header-left {
+  margin-right: 5dvw;
+}
+
+.btn-services--bottom {
+  margin-bottom: 2dvh;
+}
+
+.btn-services--box {
+  height: 800px;
+}
